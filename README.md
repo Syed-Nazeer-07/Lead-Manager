@@ -1,17 +1,41 @@
-# Leadspace — Lead Manager
+<div align="center">
 
-A focused, full-stack lead-management app built for the **Meru Technosoft Full Stack Developer screening assignment**. Capture prospects, track their status, and keep a clear overview of the sales pipeline.
+  <h1>Leadspace</h1>
+  <p><strong>A focused lead-management application.</strong></p>
+  <p>Capture prospects, organize follow-ups by status, and maintain a searchable sales pipeline.</p>
+  <p><a href="#local-setup">Quick start</a> &nbsp;·&nbsp; <a href="#rest-api">API reference</a> &nbsp;·&nbsp; <a href="#assumptions-and-scope">Project scope</a></p>
+  <p><sub>React · Vite · Express · PostgreSQL · SQLite</sub></p>
+</div>
+
+---
+
+## Overview
+
+Leadspace is a full-stack implementation of the Meru Technosoft Full Stack Developer screening assignment. It prioritizes a reliable lead lifecycle, explicit backend validation and a responsive interface with meaningful loading, empty and error states.
 
 ## Features
 
-- Create, read, update, and delete leads with a confirmation before deletion.
-- Name, email, phone, company, source, and status, with validation **on both the client and server**.
-- Search leads by name, email, or company; filter by status.
-- Sort by newest, oldest, name, or company; 10 leads per page.
-- Live pipeline counts for total leads and each status.
-- Mobile-friendly table/cards, loading/empty/error states, accessible forms, keyboard-closeable dialogs.
-- PostgreSQL in production and SQLite locally, with indexed parameterized queries.
-- API integration tests covering CRUD, validation, filtering, pagination, and status counts.
+| Area | Functionality |
+| --- | --- |
+| Lead records | Create, view, edit and delete leads; confirmation before deletion |
+| Pipeline | Live counts by status, search by name/email/company, status filters, sortable paginated results |
+| Validation | Client and server validation of contact details, source and status |
+| Interface | Mobile-friendly tables/cards, accessible forms and keyboard-closeable dialogs |
+| Persistence | PostgreSQL for hosting, automatic SQLite setup locally, indexed parameterized queries |
+| Tests | API integration coverage for CRUD, validation, filtering, pagination and status counts |
+
+> [!IMPORTANT]
+> This is a single-user take-home MVP, not a multi-tenant CRM. The shared hosted preview has no authentication; only fictional contact records should be used.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  U[React interface] --> A[Express REST API]
+  A --> V[Validation and query layer]
+  V --> L[(Local SQLite)]
+  V --> P[(Hosted PostgreSQL)]
+```
 
 ## Tech stack
 
@@ -93,10 +117,6 @@ Successful creation returns **201**, deletion **204**; invalid input returns **4
 2. Production deployment with PostgreSQL, a migration system, backups, and observability.
 3. E2E browser tests and keyboard focus trapping in dialogs.
 4. Import/export CSV, duplicate detection, and richer follow-up activity history.
-
-## Notes
-
-Most important engineering decision: prioritize a reliable CRUD flow and explicit backend validation over optional feature complexity. The UI treats zero results, API failures, and destructive actions as first-class states instead of happy-path-only cases.
 
 ## Hosting
 
